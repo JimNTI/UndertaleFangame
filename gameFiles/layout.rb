@@ -9,6 +9,7 @@ class Box
     @color = Gosu::Color::WHITE
   end
 
+
   def left
     @x
   end

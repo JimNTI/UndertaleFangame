@@ -5,6 +5,7 @@ class Attack
       
       def initialize(x, y, speed, direction)
         @image = Gosu::Image.new("../media/image/SmallBone.png")
+        @damage_sound = Gosu::Sample.new("../media/sound/damage.mp3")
         @x = x
         @y = y
         @height = 150
@@ -13,10 +14,20 @@ class Attack
         @direction = direction
       end
 
+
+      def collides_with?(player)
+        @x < player.x + player.width &&
+        @x + @width > player.x &&
+        @y < player.y + player.height &&
+        @y + @height > player.y
+      end
+
       def update(player)
           @x += @speed
-          if Gosu.distance(@x, @y, player.x, player.y) < 20
+          if collides_with?(player)
+            @damage_sound.play
             return true
+
           else false
           end
       end
